@@ -1,65 +1,55 @@
-import Image from "next/image";
+import Table from '@/components/table.jsx'
+
+const heading = ['id', 'name', 'number', 'service']
+
+const data = [
+  { id: '1', nom: 'John Anderson', number: '671964879', service: 'Business manager' },
+  { id: '2', nom: 'Sarah Mitchell', number: '672854921', service: 'Sales Executive' },
+  { id: '3', nom: 'Michael Brown', number: '673745832', service: 'Software Engineer' },
+  { id: '4', nom: 'Emily Davis', number: '674636743', service: 'HR Manager' },
+  { id: '5', nom: 'David Wilson', number: '675527654', service: 'Business Analyst' },
+  { id: '6', nom: 'Jessica Taylor', number: '676418565', service: 'Product Manager' },
+  { id: '7', nom: 'Robert Jones', number: '677309476', service: 'DevOps Engineer' },
+  { id: '8', nom: 'Amanda White', number: '678200387', service: 'UX Designer' },
+  { id: '9', nom: 'Christopher Lee', number: '679191298', service: 'Software Engineer' },
+  { id: '10', nom: 'Michelle Harris', number: '680082109', service: 'Marketing Manager' },
+  { id: '11', nom: 'James Martin', number: '681973010', service: 'Finance Analyst' },
+  { id: '12', nom: 'Lisa Thompson', number: '682863921', service: 'Operations Manager' },
+  { id: '13', nom: 'Daniel Garcia', number: '683754832', service: 'Data Scientist' },
+  { id: '14', nom: 'Karen Rodriguez', number: '684645743', service: 'Quality Assurance' },
+  { id: '15', nom: 'Paul Martinez', number: '685536654', service: 'Senior Developer' },
+  { id: '16', nom: 'Nancy Johnson', number: '686427565', service: 'Customer Support' },
+  { id: '17', nom: 'Mark Sullivan', number: '687318476', service: 'Business manager' },
+  { id: '18', nom: 'Patricia Chen', number: '688209387', service: 'System Administrator' },
+  { id: '19', nom: 'Steven Williams', number: '689100298', service: 'Security Specialist' },
+  { id: '20', nom: 'Donna Anderson', number: '689991209', service: 'Project Manager' },
+  { id: '21', nom: 'Gary Taylor', number: '690882110', service: 'Business Analyst' },
+  { id: '22', nom: 'Sandra Thomas', number: '691773021', service: 'Content Manager' },
+  { id: '23', nom: 'Kevin Jackson', number: '692663932', service: 'Software Engineer' },
+  { id: '24', nom: 'Cynthia Moore', number: '693554843', service: 'Marketing Coordinator' },
+  { id: '25', nom: 'Jason Martin', number: '694445754', service: 'Database Administrator' },
+  { id: '26', nom: 'Kathleen Perez', number: '695336665', service: 'HR Specialist' },
+  { id: '27', nom: 'Matthew Evans', number: '696227576', service: 'Solutions Architect' },
+  { id: '28', nom: 'Angela Collins', number: '697118487', service: 'Network Engineer' },
+  { id: '29', nom: 'Donald Reyes', number: '698009398', service: 'Technical Support' },
+  { id: '30', nom: 'Brenda Stewart', number: '698900309', service: 'Business manager' },
+]
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <main className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 flex flex-col justify-center items-center py-12">
+      <div className="w-full max-w-4xl p-4">
+        <header className="text-center mb-12">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-800 py-2">
+            Pagination Table
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <p className="text-gray-600 text-sm py-2">Displaying {data.length} records</p>
+        </header>
+
+        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+          <Table data={data} headings={heading} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+      </div>
+    </main>
+  )
 }
